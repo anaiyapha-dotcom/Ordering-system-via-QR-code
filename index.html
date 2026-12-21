@@ -35,13 +35,13 @@ body{margin:0;background:var(--bg);color:var(--text);
 header{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;padding:14px 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .logo{font-weight:800;font-size:20px;color:var(--brand)}
 nav a{color:var(--text);text-decoration:none;margin-left:14px;font-size:15px}
-.hero{padding:44px 0 36px;text-align:center}
+.hero{padding:36px 0 32px;text-align:center}
+.hero-banner{width:100%;max-height:300px;object-fit:cover;border-radius:18px;display:block;margin:0 auto 18px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(43,27,20,.12)}
 .hero h1{font-size:clamp(30px,8vw,52px);margin:0 0 10px;font-weight:800;line-height:1.2}
 .hero h1 span{color:var(--brand)}
-.hero p{color:var(--muted);max-width:520px;margin:0 auto 22px;font-size:17px}
+.hero p{color:var(--muted);max-width:540px;margin:0 auto 22px;font-size:17px}
 .btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 26px;
   border-radius:999px;text-decoration:none;font-weight:600}
-.pot{font-size:72px;margin-bottom:6px}
 section{padding:34px 0}
 h2{font-size:26px;margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 18px}
@@ -55,7 +55,8 @@ h2{font-size:26px;margin:0 0 6px}
 .card b{display:block;margin-bottom:2px}
 .card .p{color:var(--brand);font-weight:800}
 .promo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.promo .card{text-align:center}
+.promo .card{text-align:center;padding:0 0 16px}
+.promo-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:12px;border-bottom:1px solid var(--line)}
 .promo .big{font-size:34px;font-weight:800;color:var(--brand)}
 .tag{display:inline-block;background:var(--accent);color:#2b1b14;font-size:12px;
   font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:8px}
@@ -100,7 +101,7 @@ footer{text-align:center;color:var(--muted);padding:26px 0 34px;font-size:14px;
 
   <div id="home">
   <div class="hero">
-    <div class="pot">🍲</div>
+    <img class="hero-banner" src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1200&h=480&q=85" alt="หม้อชาบูร้อนๆ พร้อมวัตถุดิบสดใหม่">
     <h1>ชาบูร้อนๆ <span>อิ่มคุ้ม</span> ทุกวัน</h1>
     <p>น้ำซุปเข้มข้น เนื้อสดใหม่ ผักสะอาด ทานกับเพื่อนหรือครอบครัวได้อย่างอบอุ่น</p>
     <a class="btn" href="#menu">ดูเมนูทั้งหมด</a>
@@ -128,9 +129,18 @@ footer{text-align:center;color:var(--muted);padding:26px 0 34px;font-size:14px;
     <h2>โปรโมชัน</h2>
     <p class="sub">คุ้มกว่าเมื่อมากันเป็นกลุ่ม</p>
     <div class="promo">
-      <div class="card"><span class="tag">ขายดี</span><div class="big">299.-</div><b>บุฟเฟต์ชาบู</b>ไม่จำกัดเวลา 90 นาที</div>
-      <div class="card"><span class="tag">กลุ่ม</span><div class="big">4 แถม 1</div><b>มา 4 จ่าย 4</b>คนที่ 5 ทานฟรี</div>
-      <div class="card"><span class="tag">นักเรียน</span><div class="big">-15%</div><b>ส่วนลดนักเรียน</b>แสดงบัตรนักเรียนที่เคาน์เตอร์</div>
+      <div class="card">
+        <img class="promo-img" loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=640&h=360&q=80" alt="บุฟเฟต์ชาบู">
+        <span class="tag">ขายดี</span><div class="big">299.-</div><b>บุฟเฟต์ชาบู</b>ไม่จำกัดเวลา 90 นาที
+      </div>
+      <div class="card">
+        <img class="promo-img" loading="lazy" src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=640&h=360&q=80" alt="โปรโมชันมา 4 จ่าย 4">
+        <span class="tag">กลุ่ม</span><div class="big">4 แถม 1</div><b>มา 4 จ่าย 4</b>คนที่ 5 ทานฟรี
+      </div>
+      <div class="card">
+        <img class="promo-img" loading="lazy" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=640&h=360&q=80" alt="ส่วนลดนักเรียน">
+        <span class="tag">นักเรียน</span><div class="big">-15%</div><b>ส่วนลดนักเรียน</b>แสดงบัตรนักเรียนที่เคาน์เตอร์
+      </div>
     </div>
   </section>
 
@@ -159,53 +169,62 @@ footer{text-align:center;color:var(--muted);padding:26px 0 34px;font-size:14px;
 </div>
 
 <script>
+var FALLBACK_IMG = "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=600&h=450&q=80";
 var MENU = {
   "น้ำซุป": [
-    ["น้ำซุปหม่าล่า", 59, "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["น้ำซุปต้มยำ", 59, "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["น้ำซุปใส", 49, "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["น้ำซุปดำ (สุกี้ญี่ปุ่น)", 59, "https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["น้ำซุปกระดูกหมู (ทงคัตสึ)", 59, "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&h=375&q=80"]
+    ["น้ำซุปหม่าล่า", 59, "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["น้ำซุปต้มยำ", 59, "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["น้ำซุปใส", 49, "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["น้ำซุปดำ (สุกี้ญี่ปุ่น)", 59, "https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["น้ำซุปกระดูกหมู (ทงคัตสึ)", 59, "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&h=450&q=85"]
   ],
   "เนื้อ": [
-    ["เนื้อวัวสไลซ์", 129, "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["หมูสามชั้นสไลซ์", 99, "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["เนื้อสันนอก", 159, "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["สันคอหมูสไลซ์", 99, "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["เนื้อเสือร้องไห้", 149, "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ไก่หมักงา", 79, "https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=500&h=375&q=80"]
+    ["เนื้อวัวสไลซ์", 129, "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["หมูสามชั้นสไลซ์", 99, "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["เนื้อสันนอก", 159, "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["สันคอหมูสไลซ์", 99, "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["เนื้อเสือร้องไห้", 149, "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ไก่หมักงา", 79, "https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&h=450&q=85"]
   ],
   "ทะเล": [
-    ["กุ้งสด", 139, "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ปลาหมึกสด", 109, "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ลูกชิ้นปลา", 69, "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ปลาดอลลี่", 89, "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["หอยแมลงภู่", 119, "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=500&h=375&q=80"]
+    ["กุ้งสด", 139, "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ปลาหมึกสด", 109, "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ลูกชิ้นปลา", 69, "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ปลาดอลลี่", 89, "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["หอยแมลงภู่", 119, "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=600&h=450&q=85"]
   ],
   "ผัก": [
-    ["ชุดผักรวม", 59, "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["เห็ดรวม", 69, "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ข้าวโพดอ่อน", 39, "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ผักบุ้งสด", 29, "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ผักกาดขาว", 29, "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["บล็อกโคลี่", 39, "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=500&h=375&q=80"]
+    ["ชุดผักรวม", 59, "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["เห็ดรวม", 69, "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ข้าวโพดอ่อน", 39, "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ผักบุ้งสด", 29, "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ผักกาดขาว", 29, "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["บล็อกโคลี่", 39, "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=600&h=450&q=85"]
   ],
   "ของทานเล่นและอื่นๆ": [
-    ["วุ้นเส้น", 29, "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["เกี๊ยวทอด", 59, "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["เส้นอุด้ง", 35, "https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["เต้าหู้ไข่", 39, "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ไข่ไก่สด", 15, "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["เฟรนช์ฟรายส์", 59, "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&h=375&q=80"]
+    ["วุ้นเส้น", 29, "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["เกี๊ยวทอด", 59, "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["เส้นอุด้ง", 35, "https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["เต้าหู้ไข่", 39, "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ไข่ไก่สด", 15, "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["เฟรนช์ฟรายส์", 59, "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&h=450&q=85"]
   ],
   "เครื่องดื่ม": [
-    ["น้ำเปล่า", 15, "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ชาเย็น", 45, "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["โค้ก", 30, "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["ชาเขียวเย็น", 35, "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=500&h=375&q=80"],
-    ["น้ำส้มคั้น", 45, "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=500&h=375&q=80"]
+    ["น้ำเปล่า", 15, "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ชาเย็น", 45, "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["โค้ก", 30, "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["ชาเขียวเย็น", 35, "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&h=450&q=85"],
+    ["น้ำส้มคั้น", 45, "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&h=450&q=85"]
   ]
 };
+
+document.querySelectorAll("img").forEach(function(img){
+  img.onerror = function(){
+    if(this.dataset.fallbackApplied) return;
+    this.dataset.fallbackApplied = "1";
+    this.src = FALLBACK_IMG;
+  };
+});
 
 var tabs = document.getElementById("tabs"), grid = document.getElementById("grid");
 function show(cat){
@@ -220,6 +239,11 @@ function show(cat){
     var img = d.querySelector(".thumb");
     img.src = m[2];
     img.alt = m[0];
+    img.onerror = function(){
+      if(this.dataset.fallbackApplied) return;
+      this.dataset.fallbackApplied = "1";
+      this.src = FALLBACK_IMG;
+    };
 
     d.querySelector(".name").textContent = m[0];
     d.querySelector(".p").textContent = m[1] + " บาท";
