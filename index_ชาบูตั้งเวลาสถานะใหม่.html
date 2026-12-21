@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ร้านชาบูหม้อร้อน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#fbf6f1;
+  --surface:#ffffff;
+  --surface-soft:#f6ece4;
+  --text:#2b1812;
+  --muted:#786157;
+  --brand:#b62614;
+  --brand-dark:#931b0d;
+  --brand-ink:#ffffff;
+  --line:#ead8ca;
+  --ok:#3a9a40;
+  --shadow:0 8px 24px rgba(64,25,12,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Noto Sans Thai",system-ui,sans-serif;
+  line-height:1.55;
+}
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:40;
+  background:#ffffff;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(43,24,18,.04);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:70px;flex-wrap:wrap;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;color:var(--brand);font-weight:800;font-size:24px;
+}
+.brand-bowl{
+  width:42px;height:42px;border-radius:999px;
+  background:#fff0ea;border:1.5px solid #f0cfc2;
+  display:grid;place-items:center;font-size:22px;
+}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{
+  text-decoration:none;color:var(--text);font-weight:600;font-size:15px;
+  padding:8px 13px;border-radius:999px;transition:.15s ease;
+}
+nav a:hover{background:var(--surface-soft);color:var(--brand)}
+nav a.active{background:#f7e7df;color:var(--brand)}
+.cart-pill{
+  background:var(--brand);color:var(--brand-ink);border:0;border-radius:999px;
+  padding:10px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(182,38,20,.25);
+}
+.cart-pill:hover{background:var(--brand-dark)}
+
+/* Hero Banner */
+.hero{
+  position:relative;
+  min-height:360px;
+  display:flex;align-items:center;
+  overflow:hidden;
+  background:#180e0a;
+}
+.hero img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(.72) contrast(1.06);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(19,9,5,.86) 0%,rgba(19,9,5,.58) 50%,rgba(19,9,5,.15) 100%);
+}
+.hero-content{position:relative;z-index:2;max-width:560px;padding:42px 0;color:#fff}
+.hero-badge{
+  display:inline-block;background:rgba(255,255,255,.14);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.28);color:#ffe4d6;
+  padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:10px;
+}
+.hero h1{
+  margin:0;font-size:clamp(38px,5.2vw,60px);line-height:1.06;font-weight:800;
+  text-shadow:0 4px 18px rgba(0,0,0,.45);
+}
+.hero .sub-title{
+  margin:6px 0 10px;font-size:clamp(24px,3.2vw,36px);font-weight:800;color:#ffd369;
+  text-shadow:0 3px 14px rgba(0,0,0,.5);
+}
+.hero p{margin:0 0 20px;color:#f6ebe4;font-size:17px}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--brand);color:#fff;text-decoration:none;
+  padding:12px 26px;border-radius:999px;font-weight:800;font-size:17px;
+  border:2px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(0,0,0,.35);
+}
+.hero-cta:hover{background:var(--brand-dark)}
+
+/* Category Tabs */
+.cat-bar{padding:22px 0 14px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{
+  border:1px solid var(--line);background:#f4e8df;color:var(--text);
+  padding:9px 20px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;
+  cursor:pointer;transition:.15s ease;
+}
+.tab:hover{border-color:var(--brand);color:var(--brand)}
+.tab.on{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 4px 12px rgba(182,38,20,.22)}
+
+/* Main Workspace Layout */
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 330px;
+  gap:22px;
+  align-items:start;
+  padding-bottom:36px;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:16px;
+}
+.food-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .16s ease;
+}
+.food-card:hover{transform:translateY(-3px)}
+.food-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#efe4dc}
+.food-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.food-name{font-weight:700;font-size:16px;margin-bottom:8px;color:var(--text)}
+.food-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;font-size:20px;color:var(--text)}
+.add-btn{
+  background:var(--brand);color:#fff;border:0;border-radius:999px;
+  padding:7px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;
+  white-space:nowrap;
+}
+.add-btn:hover{background:var(--brand-dark)}
+
+/* Promo Banner inside main column */
+.promo-banner{
+  margin-top:20px;
+  position:relative;border-radius:18px;overflow:hidden;
+  min-height:190px;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 26px;color:#fff;background:#1c0f0a;border:1px solid var(--line);
+  box-shadow:var(--shadow);gap:16px;flex-wrap:wrap;
+}
+.promo-banner img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(.55) contrast(1.08);
+}
+.promo-banner::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(20,9,5,.88) 0%,rgba(20,9,5,.58) 60%,rgba(20,9,5,.25) 100%);
+}
+.promo-left{position:relative;z-index:2;max-width:460px}
+.promo-tag{font-size:clamp(24px,3.2vw,34px);font-weight:800;line-height:1.12;color:#ffd369}
+.promo-sub{font-size:16px;color:#fff;margin-top:6px}
+.promo-price{
+  position:relative;z-index:2;
+  width:118px;height:118px;border-radius:999px;
+  background:var(--brand);border:3px solid #fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);text-align:center;
+}
+.promo-price small{font-size:12px;font-weight:700;opacity:.92}
+.promo-price strong{font-size:30px;line-height:1;font-weight:800}
+.promo-price span{font-size:13px;font-weight:700}
+
+/* Right Sidebar (Cart + Steps + Order Status) */
+.sidebar{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px}
+.panel{
+  background:#f8ece3;border:1px solid var(--line);border-radius:18px;
+  padding:18px;box-shadow:var(--shadow);
+}
+.panel-title{
+  display:flex;align-items:center;gap:8px;
+  margin:0 0 12px;font-size:19px;font-weight:800;color:var(--text);
+}
+.empty-cart{text-align:center;padding:12px 4px 16px;color:var(--muted)}
+.empty-cart .ico{font-size:52px;opacity:.45;line-height:1.1}
+.cart-row{
+  display:flex;align-items:center;gap:8px;padding:8px 0;
+  border-bottom:1px solid var(--line);font-size:14px;
+}
+.cart-row .name{flex:1;font-weight:600}
+.qty-btn{
+  width:26px;height:26px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--text);font:inherit;font-weight:700;cursor:pointer;
+}
+.total-line{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:14px 0 12px;border-top:1.5px solid var(--line);margin-top:6px;
+}
+.total-line strong{font-size:26px;font-weight:800;color:var(--text)}
+.checkout-btn{
+  width:100%;border:0;border-radius:999px;padding:12px 18px;
+  background:var(--brand);color:#fff;font:inherit;font-weight:800;font-size:17px;
+  cursor:pointer;box-shadow:0 6px 16px rgba(182,38,20,.25);
+}
+.checkout-btn:hover{background:var(--brand-dark)}
+
+/* 3-Step Indicator */
+.steps-3{display:flex;align-items:center;justify-content:space-between;gap:4px;position:relative}
+.step-item{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.step-num{
+  width:30px;height:30px;border-radius:999px;margin:0 auto 5px;
+  display:grid;place-items:center;background:#fff;border:2px solid var(--line);color:var(--muted);
+}
+.step-item.active .step-num{background:var(--brand);border-color:var(--brand);color:#fff}
+.step-item.active{color:var(--brand)}
+.step-item.done .step-num{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* Order Card */
+.order-card{text-align:center}
+.check-badge{
+  width:38px;height:38px;border-radius:999px;margin:0 auto 8px;
+  background:var(--ok);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;
+}
+.order-no{color:var(--brand);font-weight:800;font-size:18px;margin-top:2px}
+.order-items{text-align:left;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:13px}
+.order-item-line{display:flex;justify-content:space-between;padding:2px 0}
+
+
+/* Order tracking status */
+.order-status-heading{font-size:18px;font-weight:800;margin:14px 0 4px}
+.order-status-note{font-size:12px;color:var(--muted);margin-bottom:12px}
+.order-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0 10px}
+.track-step{min-width:0;text-align:center;color:#9a887f;font-size:11px;font-weight:700}
+.track-dot{width:30px;height:30px;border-radius:50%;margin:0 auto 6px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:13px}
+.track-step.current{color:var(--brand)}
+.track-step.current .track-dot{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 4px rgba(182,38,20,.12)}
+.track-step.done{color:var(--ok)}
+.track-step.done .track-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.status-current{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;font-weight:800;color:var(--brand)}
+
+/* Secondary Sections */
+.info-section{padding:28px 0}
+.info-section h2{margin:0 0 12px;font-size:24px}
+.promo-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.info-card .big{font-size:30px;font-weight:800;color:var(--brand)}
+.steps-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+footer{
+  background:#fff;border-top:1px solid var(--line);
+  padding:24px 0 34px;color:var(--muted);font-size:14px;text-align:center;
+}
+
+/* Modal for Checkout / Payment */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:#fff;color:var(--text);border-radius:18px;max-width:440px;width:100%;
+  padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.28);border:1px solid var(--line);
+}
+.modal h3{margin:0 0 8px;font-size:20px}
+.pay-opts{display:grid;gap:8px;margin:14px 0}
+.pay-opt{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:12px;cursor:pointer;font-weight:600;
+}
+.modal-actions{display:flex;gap:10px;margin-top:14px}
+.btn-sec{
+  flex:1;padding:10px;border-radius:999px;border:1px solid var(--line);
+  background:#f7efe9;color:var(--text);font:inherit;font-weight:700;cursor:pointer;
+}
+
+@media (max-width:980px){
+  .workspace{grid-template-columns:1fr}
+  .sidebar{position:static}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-bowl">🍲</span>
+      <span>ร้านชาบูหม้อร้อน</span>
+    </a>
+    <nav>
+      <a href="#top" class="active">🏠 หน้าหลัก</a>
+      <a href="#menu-section">เมนูอาหาร</a>
+      <a href="#promo-section">โปรโมชั่น</a>
+      <a href="#howto-section">วิธีสั่งซื้อ</a>
+      <a href="#contact-section">ติดต่อเรา</a>
+    </nav>
+    <button class="cart-pill" id="topCartBtn" onclick="scrollToCart()">
+      🛒 ตะกร้าสินค้า (<span id="topCnt">0</span>)
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="images/hero-hotpot.jpg" alt="หม้อชาบูสองน้ำซุปหม่าล่าและซุปใสพร้อมผักสดและเนื้อสไลซ์">
+  <div class="container hero-content">
+    <div class="hero-badge">🔥 สดใหม่ทุกวัน พร้อมเสิร์ฟถึงโต๊ะ</div>
+    <h1>ชาบูหม้อร้อน</h1>
+    <div class="sub-title">อร่อย...ได้ไม่อั้น</div>
+    <p>“น้ำซุปเข้มข้น เนื้อแน่น สดใหม่” คัดสรรวัตถุดิบคุณภาพดีทั้งเนื้อวัว หมูสไลซ์ ซีฟู้ด และผักสด</p>
+    <a class="hero-cta" href="#menu-section">สั่งเลยเลย ➜</a>
+  </div>
+</section>
+
+<main class="container" id="menu-section">
+  <div class="cat-bar">
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div class="workspace">
+    <div>
+      <div class="menu-grid" id="grid"></div>
+
+      <div class="promo-banner">
+        <img src="images/promo-spread.jpg" alt="โปรโมชั่นบุฟเฟต์ชาบูพร้อมเนื้อสไลซ์และวัตถุดิบสดใหม่">
+        <div class="promo-left">
+          <div class="promo-tag">โปรโมชั่นสุดคุ้ม! บุฟเฟต์ชาบู ไม่อั้น</div>
+          <div class="promo-sub">อิ่มอร่อยได้ไม่จำกัดเวลา พร้อมน้ำซุปเข้มข้นและวัตถุดิบพรีเมียม</div>
+        </div>
+        <div class="promo-price">
+          <small>เพียง</small>
+          <strong>299.-</strong>
+          <span>/คน</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar" id="cart-panel">
+      <div class="panel">
+        <div class="panel-title">🛒 ตะกร้าสินค้า</div>
+        <div id="cartRows"></div>
+        <div class="total-line">
+          <span>รวมทั้งหมด</span>
+          <strong id="cartTotal">฿0</strong>
+        </div>
+        <button class="checkout-btn" id="checkoutOpenBtn">สั่งซื้อเลย</button>
+      </div>
+
+      <div class="panel">
+        <div class="steps-3" id="stepBar">
+          <div class="step-item active" data-step="1">
+            <div class="step-num">1</div>
+            <div>เลือกเมนู</div>
+          </div>
+          <div class="step-item" data-step="2">
+            <div class="step-num">2</div>
+            <div>ชำระเงิน</div>
+          </div>
+          <div class="step-item" data-step="3">
+            <div class="step-num">3</div>
+            <div>ยืนยันคำสั่งซื้อ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel order-card" id="orderStatusBox">
+        <div class="check-badge" id="orderBadge">✓</div>
+        <div style="font-weight:800;font-size:16px">ติดตามสถานะคำสั่งซื้อ</div>
+        <div style="font-size:13px;color:var(--muted)">หมายเลขคำสั่งซื้อ</div>
+        <div class="order-no" id="orderNo">ยังไม่มีออเดอร์</div>
+        <div class="status-current" id="currentStatus">รอรับคำสั่งซื้อ</div>
+        <div class="order-track" id="orderTrack">
+          <div class="track-step"><div class="track-dot">1</div><div>รับออเดอร์</div></div>
+          <div class="track-step"><div class="track-dot">2</div><div>กำลังทำอาหาร</div></div>
+          <div class="track-step"><div class="track-dot">3</div><div>ได้รับอาหาร</div></div>
+          <div class="track-step"><div class="track-dot">4</div><div>สำเร็จ</div></div>
+        </div>
+        <div class="order-status-note" id="orderStatusNote">เมื่อยืนยันคำสั่งซื้อแล้ว จะแสดงสถานะที่นี่</div>
+        <div class="order-items" id="orderItems">
+          <div style="color:var(--muted);text-align:center">ยังไม่มีคำสั่งซื้อที่ยืนยัน</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="info-section" id="promo-section">
+  <div class="container">
+    <h2>โปรโมชั่นพิเศษ</h2>
+    <div class="promo-cards">
+      <div class="info-card">
+        <div class="big">299.-</div>
+        <b>บุฟเฟต์ชาบูไม่อั้น</b>
+        <p style="margin:6px 0 0;color:var(--muted)">อิ่มอร่อยกับเนื้อสไลซ์ ซีฟู้ด ผักสด และน้ำซุปครบทุกหมวด</p>
+      </div>
+      <div class="info-card">
+        <div class="big">มา 4 จ่าย 4</div>
+        <b>กลุ่มเพื่อนสุดคุ้ม</b>
+        <p style="margin:6px 0 0;color:var(--muted)">มาครบ 4 ท่าน รับสิทธิ์พิเศษตามรอบโปรโมชั่นหน้าร้าน</p>
+      </div>
+      <div class="info-card">
+        <div class="big">-15%</div>
+        <b>ส่วนลดนักเรียน / นักศึกษา</b>
+        <p style="margin:6px 0 0;color:var(--muted)">แสดงบัตรประจำตัวที่เคาน์เตอร์ก่อนชำระเงิน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section" id="howto-section">
+  <div class="container">
+    <h2>วิธีสั่งซื้อ</h2>
+    <div class="steps-guide">
+      <div class="info-card"><b>1. เลือกหมวดและเมนู</b><p style="margin:6px 0 0;color:var(--muted)">กดปุ่ม “เพิ่มใส่ตะกร้า” ตามจำนวนที่ต้องการ</p></div>
+      <div class="info-card"><b>2. ตรวจสอบยอดและชำระเงิน</b><p style="margin:6px 0 0;color:var(--muted)">กด “สั่งซื้อเลย” เพื่อเลือกวิธีชำระเงิน</p></div>
+      <div class="info-card"><b>3. รับหมายเลขออเดอร์</b><p style="margin:6px 0 0;color:var(--muted)">ระบบแสดงหมายเลขคำสั่งซื้อและรายการที่สั่งทันที</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section" id="contact-section">
+  <div class="container">
+    <h2>ติดต่อเรา</h2>
+    <div class="promo-cards">
+      <div class="info-card"><b>📍 ที่อยู่</b><p style="margin:6px 0 0;color:var(--muted)">646 ถนนโชคชัย-เดชอุดม ตำบลนางรอง อำเภอนางรอง จังหวัดบุรีรัมย์ 31110</p></div>
+      <div class="info-card"><b>🕒 เวลาเปิดบริการ</b><p style="margin:6px 0 0;color:var(--muted)">เปิดทุกวัน 11:00 – 22:00 น.</p></div>
+      <div class="info-card"><b>📞 โทรศัพท์</b><p style="margin:6px 0 0;color:var(--muted)">02-123-4567</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 ร้านชาบูหม้อร้อน · สดใหม่ทุกวัน</div>
+</footer>
+
+<div class="modal-backdrop" id="payModal">
+  <div class="modal">
+    <h3>ชำระเงินและยืนยันคำสั่งซื้อ</h3>
+    <div style="color:var(--muted);font-size:14px">ยอดชำระทั้งหมด: <strong id="modalTotal" style="color:var(--brand)">฿0</strong></div>
+    <div class="pay-opts">
+      <label class="pay-opt"><input type="radio" name="pay" value="พร้อมเพย์ / QR Code" checked> พร้อมเพย์ / สแกน QR Code</label>
+      <label class="pay-opt"><input type="radio" name="pay" value="เงินสดที่เคาน์เตอร์"> เงินสดที่เคาน์เตอร์</label>
+      <label class="pay-opt"><input type="radio" name="pay" value="บัตรเครดิต / เดบิต"> บัตรเครดิต / เดบิต</label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sec" id="cancelPayBtn">ยกเลิก</button>
+      <button class="checkout-btn" style="flex:1;margin:0" id="confirmPayBtn">ยืนยันคำสั่งซื้อ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var FALLBACK_IMG = "images/hero-hotpot.jpg";
+var CATEGORIES = ["ทั้งหมด", "เนื้อวัว", "หมู", "ทะเล", "ผักสด", "ลูกชิ้น", "ของทานเล่น", "น้ำซุป"];
+
+var ITEMS = [
+  {cat:"เนื้อวัว", name:"เนื้อวัวสไลซ์พรีเมียม", price:129, img:"images/beef-premium.jpg"},
+  {cat:"หมู", name:"หมูสไลซ์คุโรบูตะ", price:89, img:"images/pork-kurobuta.jpg"},
+  {cat:"ทะเล", name:"กุ้งสดคัดพิเศษ", price:179, img:"images/shrimp.jpg"},
+  {cat:"ทะเล", name:"ปลาหมึกสด", price:99, img:"images/squid.jpg"},
+  {cat:"ผักสด", name:"ผักรวมชุดใหญ่", price:69, img:"images/vegetable-set.jpg"},
+  {cat:"เนื้อวัว", name:"เนื้อสันนอกสไลซ์", price:159, img:"images/beef-sirloin.jpg"},
+  {cat:"เนื้อวัว", name:"เนื้อเสือร้องไห้", price:149, img:"images/beef-brisket.jpg"},
+  {cat:"หมู", name:"สันคอหมูสไลซ์", price:99, img:"images/pork-neck.jpg"},
+  {cat:"หมู", name:"ไก่หมักงา", price:79, img:"images/marinated-chicken.jpg"},
+  {cat:"ทะเล", name:"ปลาดอลลี่", price:89, img:"images/dory-fish.jpg"},
+  {cat:"ทะเล", name:"หอยแมลงภู่", price:119, img:"images/mussels.jpg"},
+  {cat:"ลูกชิ้น", name:"ลูกชิ้นปลา", price:69, img:"images/fish-balls.jpg"},
+  {cat:"ลูกชิ้น", name:"เต้าหู้ไข่", price:39, img:"images/egg-tofu.jpg"},
+  {cat:"ผักสด", name:"เห็ดรวม", price:69, img:"images/mixed-mushrooms.jpg"},
+  {cat:"ผักสด", name:"บล็อกโคลี่", price:39, img:"images/broccoli.jpg"},
+  {cat:"ของทานเล่น", name:"เกี๊ยวทอด", price:59, img:"images/fried-wontons.jpg"},
+  {cat:"ของทานเล่น", name:"เฟรนช์ฟรายส์", price:59, img:"images/french-fries.jpg"},
+  {cat:"ของทานเล่น", name:"เส้นอุด้ง", price:35, img:"images/udon.jpg"},
+  {cat:"น้ำซุป", name:"น้ำซุปหม่าล่า", price:59, img:"images/mala-broth.jpg"},
+  {cat:"น้ำซุป", name:"น้ำซุปต้มยำ", price:59, img:"images/tom-yum-broth.jpg"},
+  {cat:"น้ำซุป", name:"น้ำซุปใส", price:49, img:"images/clear-broth.jpg"},
+  {cat:"น้ำซุป", name:"น้ำซุปดำ (สุกี้ญี่ปุ่น)", price:59, img:"images/japanese-black-broth.jpg"}
+];
+
+var activeCat = "ทั้งหมด";
+var cart = {};
+var lastOrder = null;
+
+function scrollToCart(){
+  document.getElementById("cart-panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderTabs(){
+  var wrap = document.getElementById("tabs");
+  wrap.innerHTML = "";
+  CATEGORIES.forEach(function(cat){
+    var b = document.createElement("button");
+    b.className = "tab" + (cat === activeCat ? " on" : "");
+    b.textContent = cat;
+    b.onclick = function(){ activeCat = cat; renderTabs(); renderGrid(); };
+    wrap.appendChild(b);
+  });
+}
+
+function renderGrid(){
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  var list = activeCat === "ทั้งหมด" ? ITEMS : ITEMS.filter(function(x){ return x.cat === activeCat; });
+  list.forEach(function(item){
+    var card = document.createElement("div");
+    card.className = "food-card";
+    card.innerHTML =
+      '<img class="food-thumb" loading="lazy" alt="">' +
+      '<div class="food-body">' +
+        '<div class="food-name"></div>' +
+        '<div class="food-foot">' +
+          '<span class="price"></span>' +
+          '<button class="add-btn">🛒 เพิ่มใส่ตะกร้า</button>' +
+        '</div>' +
+      '</div>';
+    var img = card.querySelector(".food-thumb");
+    img.src = item.img;
+    img.alt = item.name;
+    img.onerror = function(){
+      if(this.dataset.fb) return;
+      this.dataset.fb = "1";
+      this.src = FALLBACK_IMG;
+    };
+    card.querySelector(".food-name").textContent = item.name;
+    card.querySelector(".price").textContent = "฿" + item.price;
+    card.querySelector(".add-btn").onclick = function(e){
+      addToCart(item.name, item.price);
+      var btn = e.currentTarget;
+      btn.textContent = "✓ เพิ่มแล้ว";
+      setTimeout(function(){ btn.textContent = "🛒 เพิ่มใส่ตะกร้า"; }, 750);
+    };
+    grid.appendChild(card);
+  });
+}
+
+function addToCart(name, price){
+  cart[name] = cart[name] || {price: price, qty: 0};
+  cart[name].qty += 1;
+  setStep(1);
+  renderCart();
+}
+
+function changeQty(name, delta){
+  if(!cart[name]) return;
+  cart[name].qty += delta;
+  if(cart[name].qty <= 0) delete cart[name];
+  renderCart();
+}
+
+function getTotal(){
+  return Object.keys(cart).reduce(function(sum, k){
+    return sum + cart[k].price * cart[k].qty;
+  }, 0);
+}
+
+function getCount(){
+  return Object.keys(cart).reduce(function(sum, k){
+    return sum + cart[k].qty;
+  }, 0);
+}
+
+function renderCart(){
+  var rows = document.getElementById("cartRows");
+  var keys = Object.keys(cart);
+  if(!keys.length){
+    rows.innerHTML = '<div class="empty-cart"><div class="ico">🛒</div><div>ยังไม่มีรายการสินค้า</div><div style="font-size:13px">กรุณาเลือกเมนูที่ต้องการ</div></div>';
+  } else {
+    rows.innerHTML = "";
+    keys.forEach(function(k){
+      var it = cart[k];
+      var r = document.createElement("div");
+      r.className = "cart-row";
+      r.innerHTML =
+        '<span class="name"></span>' +
+        '<button class="qty-btn">−</button>' +
+        '<b></b>' +
+        '<button class="qty-btn">+</button>' +
+        '<span></span>';
+      var ch = r.children;
+      ch[0].textContent = k;
+      ch[2].textContent = it.qty;
+      ch[4].textContent = "฿" + (it.price * it.qty).toLocaleString("th-TH");
+      ch[1].onclick = function(){ changeQty(k, -1); };
+      ch[3].onclick = function(){ changeQty(k, 1); };
+      rows.appendChild(r);
+    });
+  }
+  var total = getTotal();
+  document.getElementById("cartTotal").textContent = "฿" + total.toLocaleString("th-TH");
+  document.getElementById("topCnt").textContent = getCount();
+}
+
+function setStep(step){
+  var items = document.querySelectorAll("#stepBar .step-item");
+  items.forEach(function(el){
+    var s = Number(el.dataset.step);
+    el.classList.remove("active", "done");
+    if(s < step) el.classList.add("done");
+    else if(s === step) el.classList.add("active");
+  });
+}
+
+var payModal = document.getElementById("payModal");
+document.getElementById("checkoutOpenBtn").onclick = function(){
+  var total = getTotal();
+  if(!total){ alert("กรุณาเลือกเมนูก่อนสั่งซื้อครับ"); return; }
+  setStep(2);
+  document.getElementById("modalTotal").textContent = "฿" + total.toLocaleString("th-TH");
+  payModal.classList.add("open");
+};
+document.getElementById("cancelPayBtn").onclick = function(){
+  payModal.classList.remove("open");
+  setStep(1);
+};
+
+var orderStatusTimers = [];
+var ORDER_STATUS_LABELS = ["รับออเดอร์", "กำลังทำอาหาร", "ได้รับอาหาร", "สำเร็จ"];
+
+function clearOrderStatusTimers(){
+  orderStatusTimers.forEach(function(timer){ clearTimeout(timer); });
+  orderStatusTimers = [];
+}
+
+function updateOrderStatus(step){
+  var labels = document.querySelectorAll("#orderTrack .track-step");
+  labels.forEach(function(el, index){
+    el.classList.remove("current", "done");
+    var dot = el.querySelector(".track-dot");
+    if(index < step){ el.classList.add("done"); dot.textContent = "✓"; }
+    else { dot.textContent = String(index + 1); }
+    if(index === step){ el.classList.add("current"); }
+  });
+  document.getElementById("currentStatus").textContent =
+    step >= 0 ? "สถานะ: " + ORDER_STATUS_LABELS[step] : "รอรับคำสั่งซื้อ";
+  document.getElementById("orderBadge").textContent = step === 3 ? "✓" : "…";
+  document.getElementById("orderStatusNote").textContent =
+    step === 3
+      ? "ดำเนินการครบทุกขั้นตอนแล้ว ขอบคุณที่ใช้บริการ"
+      : "ตัวอย่างเว็บไซต์: สถานะจะเปลี่ยนให้อัตโนมัติเพื่อสาธิตการทำงาน";
+}
+
+function startOrderStatusDemo(){
+  clearOrderStatusTimers();
+  updateOrderStatus(0);
+  orderStatusTimers.push(setTimeout(function(){ updateOrderStatus(1); }, 30000));
+  orderStatusTimers.push(setTimeout(function(){ updateOrderStatus(2); }, 90000));
+  orderStatusTimers.push(setTimeout(function(){ updateOrderStatus(3); }, 100000));
+}
+
+document.getElementById("confirmPayBtn").onclick = function(){
+  var method = document.querySelector('input[name="pay"]:checked').value;
+  var items = Object.keys(cart).map(function(k){
+    return {name: k, qty: cart[k].qty, price: cart[k].price};
+  });
+  var total = getTotal();
+  var no = "#SH" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + Math.floor(100 + Math.random()*900);
+  lastOrder = {no: no, method: method, items: items, total: total};
+  document.getElementById("orderNo").textContent = no;
+  var html = items.map(function(it){
+    return '<div class="order-item-line"><span>' + it.name + ' × ' + it.qty + '</span><span>฿' + (it.price*it.qty).toLocaleString("th-TH") + '</span></div>';
+  }).join("");
+  html += '<div class="order-item-line" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-weight:800"><span>ชำระโดย ' + method + '</span><span>฿' + total.toLocaleString("th-TH") + '</span></div>';
+  document.getElementById("orderItems").innerHTML = html;
+  cart = {};
+  renderCart();
+  setStep(3);
+  payModal.classList.remove("open");
+  startOrderStatusDemo();
+  document.getElementById("orderStatusBox").scrollIntoView({behavior:"smooth", block:"center"});
+};
+
+renderTabs();
+renderGrid();
+renderCart();
+</script>
+</body>
+</html>
